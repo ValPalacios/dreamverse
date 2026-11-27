@@ -1,0 +1,179 @@
+/* --- VARIABLES DELICADAS (DREAMCORE ETHEREAL) COMPILADAS --- */
+/* --- ESTILOS GLOBALES --- */
+body.dream-bg {
+  background: linear-gradient(135deg, rgba(253, 226, 228, 0.4) 0%, rgba(227, 213, 239, 0.4) 50%, rgba(226, 236, 233, 0.4) 100%);
+  background-attachment: fixed;
+  color: #7b758a;
+  font-family: "Nunito", sans-serif;
+  font-weight: 400;
+}
+
+/* Títulos principales */
+.dream-title {
+  font-family: "Pacifico", cursive;
+  color: #b0a1ca;
+  text-shadow: 3px 3px 5px rgba(255, 255, 255, 0.9);
+}
+
+.dream-title-sm {
+  font-family: "Pacifico", cursive;
+  color: #937ec8;
+  font-size: 1.6rem;
+}
+
+/* --- NAVBAR ANIDADO (SASS Compilado) --- */
+.dream-nav {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(227, 213, 239, 0.35);
+  border-bottom: 1px solid rgba(253, 226, 228, 0.8);
+}
+.dream-nav .navbar-nav > li {
+  margin: 0 5px;
+}
+.dream-nav .navbar-nav > li a {
+  color: #7b758a;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 8px 16px !important;
+  transition: all 0.4s ease;
+}
+.dream-nav .navbar-nav > li a:hover, .dream-nav .navbar-nav > li a.active {
+  background-color: rgba(253, 226, 228, 0.7);
+  color: #765bc8;
+  box-shadow: 0 2px 10px rgba(253, 226, 228, 0.5);
+}
+
+/* --- TARJETAS --- */
+.dream-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(227, 213, 239, 0.35);
+  border-radius: 25px;
+}
+.dream-card:hover {
+  transform: translateY(-3px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 12px 40px rgba(227, 213, 239, 0.5);
+}
+
+/* --- LISTAS --- */
+.dream-list {
+  list-style: none;
+  padding: 0;
+}
+.dream-list li + li {
+  margin-top: 12px;
+}
+.dream-list li {
+  background-color: rgba(255, 255, 255, 0.5);
+  padding: 12px 15px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 600;
+  color: #6d677a;
+  border: 1px solid rgba(226, 236, 233, 0.5);
+}
+.dream-list li::before {
+  content: "🫧";
+  font-size: 1.2rem;
+}
+
+/* --- FORMULARIOS Y BOTONES --- */
+.dream-input {
+  border-radius: 20px;
+  border: 1px solid #e2ece9;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #7b758a;
+}
+.dream-input:focus {
+  box-shadow: 0 0 15px rgba(226, 236, 233, 0.8);
+  border-color: #e3d5ef;
+  background-color: #fff;
+  outline: none;
+}
+.dream-input::placeholder {
+  color: #9d99a9;
+}
+
+button[data-action=like] {
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: #918ca1;
+  transition: all 0.3s ease;
+}
+button[data-action=like]:hover {
+  background-color: rgba(253, 226, 228, 0.4);
+  border-radius: 12px;
+  transform: scale(1.05);
+}
+
+.dream-btn {
+  background-color: #e3d5ef;
+  color: #674bc8;
+  border-radius: 25px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: 1px solid white;
+}
+.dream-btn:hover {
+  background-color: #e2ece9;
+  color: #674bc8;
+  box-shadow: 0 4px 15px rgba(226, 236, 233, 0.6);
+}
+
+/* --- TABLAS --- */
+.dream-table {
+  background-color: transparent;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.dream-table thead {
+  background-color: rgba(227, 213, 239, 0.6);
+}
+.dream-table thead th {
+  font-family: "Pacifico", cursive;
+  color: #937ec8;
+  font-size: 1.2rem;
+  font-weight: normal;
+  border: none;
+  padding: 15px;
+}
+.dream-table tbody tr {
+  background-color: rgba(255, 255, 255, 0.4);
+  transition: background-color 0.3s;
+}
+.dream-table tbody tr:hover {
+  background-color: rgba(253, 226, 228, 0.6);
+}
+.dream-table tbody td {
+  padding: 15px;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  color: #7b758a;
+}
+
+/* --- EXTRAS --- */
+.border-pastel {
+  border: 4px solid #fde2e4;
+  box-shadow: 0 0 10px rgba(253, 226, 228, 0.8);
+}
+
+.dream-ol {
+  padding-left: 20px;
+  color: #7b758a;
+}
+.dream-ol li {
+  margin-bottom: 10px;
+}
+.dream-ol li:first-child {
+  color: #a18fc8;
+  font-size: 1.05rem;
+}

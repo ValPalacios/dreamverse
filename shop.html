@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamVerse - Tienda de Álbumes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dream-bg">
+	<nav class="navbar navbar-expand dream-nav mb-4">
+    	<div class="container flex-wrap">
+        	<a class="navbar-brand dream-title" href="index.html">DreamVerse</a>
+        	<ul class="navbar-nav me-auto flex-wrap gap-2">
+            	<li class="nav-item"><a class="nav-link" href="index.html">Feed</a></li>
+            	<li class="nav-item"><a class="nav-link" href="artist.html">Artistas</a></li>
+            	<li class="nav-item"><a class="nav-link" href="media.html">Galería</a></li>
+            	<li class="nav-item"><a class="nav-link" href="shop.html">Tienda</a></li>
+        	</ul>
+                <!-- Contador del Carrito -->
+                <div class="d-flex align-items-center">
+                    <span class="badge rounded-pill px-3 py-2" style="background-color: #f8c8dc; color: #5a4a66; font-size: 0.95rem;">
+                        Carrito: <span id="cart-count">0</span> | $<span id="cart-total">0</span> MXN
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        <h1 class="text-center dream-title mb-2">Boutique</h1>
+        <p class="text-center text-muted mb-5">Ediciones de colección</p>
+
+        <!-- Cuadrícula de Álbumes -->
+        <div class="row g-4">
+            <!-- 1. NewJeans - NewJeans -->
+            <div class="col-md-4">
+                <div class="dream-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <img src="img/album_newjeans.jpg" alt="NewJeans 1st EP" class="img-fluid rounded-4 mb-3 border-pastel" style="width: 100%; height: 400px; object-fit: cover;">
+                        <span class="badge mb-2" style="background-color: #d4e4f7; color: #4a5a70;">NewJeans</span>
+                        <h3 class="dream-title-sm mb-1">NewJeans (1st EP)</h3>
+                        <p class="text-muted small">Bluebook Ver. • Incluye CD, pin-up book, log book y set de 5 photocards.</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <span class="fw-bold" style="color: #7c6a96; font-size: 1.1rem;">$650 MXN</span>
+                        <button class="btn dream-btn btn-sm px-3" onclick="addToCart('NewJeans - 1st EP', 650)">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. BTS - Spring Day (You Never Walk Alone) -->
+            <div class="col-md-4">
+                <div class="dream-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <img src="img/album_springday.jpeg" alt="BTS Spring Day" class="img-fluid rounded-4 mb-3 border-pastel" style="width: 100%; height: 400px; object-fit: cover;">
+                        <span class="badge mb-2" style="background-color: #e2d4f0; color: #5a4a66;">BTS</span>
+                        <h3 class="dream-title-sm mb-1">You Never Walk Alone</h3>
+                        <p class="text-muted small">Edición Especial de Invierno • Incluye photobook de 120 págs. y photocard.</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <span class="fw-bold" style="color: #7c6a96; font-size: 1.1rem;">$720 MXN</span>
+                        <button class="btn dream-btn btn-sm px-3" onclick="addToCart('BTS - Spring Day (YNWA)', 720)">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. BTS - Map of the Soul: Persona -->
+            <div class="col-md-4">
+                <div class="dream-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <img src="img/album_persona.jpeg" alt="Map of the Soul: Persona" class="img-fluid rounded-4 mb-3 border-pastel" style="width: 100%; height: 400px; object-fit: cover;">
+                        <span class="badge mb-2" style="background-color: #f8c8dc; color: #5a4a66;">BTS</span>
+                        <h3 class="dream-title-sm mb-1">Map of the Soul: Persona</h3>
+                        <p class="text-muted small">Ver. 01 Pastel Pink • Incluye mini libro "The Notes", postal y photocard.</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <span class="fw-bold" style="color: #7c6a96; font-size: 1.1rem;">$690 MXN</span>
+                        <button class="btn dream-btn btn-sm px-3" onclick="addToCart('BTS - Map of the Soul: Persona', 690)">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. TWICE - Formula of Love (Versión de Estudio) -->
+            <div class="col-md-4">
+                <div class="dream-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <img src="img/album_twice.jpeg" alt="Formula of Love" class="img-fluid rounded-4 mb-3 border-pastel" style="width: 100%; height: 400px; object-fit: cover;">
+                        <span class="badge mb-2" style="background-color: #fde2e4; color: #6d4c52;">TWICE</span>
+                        <h3 class="dream-title-sm mb-1">Formula of Love: O+T=&lt;3</h3>
+                        <p class="text-muted small">Versión de Estudio (Study About Love) • Incluye ID card, stickers y 4 photocards.</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <span class="fw-bold" style="color: #7c6a96; font-size: 1.1rem;">$750 MXN</span>
+                        <button class="btn dream-btn btn-sm px-3" onclick="addToCart('TWICE - Formula of Love (Estudio)', 750)">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. ILLIT - Super Real Me -->
+            <div class="col-md-4">
+                <div class="dream-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <img src="img/album_illit.jpeg" alt="Super Real Me" class="img-fluid rounded-4 mb-3 border-pastel" style="width: 100%; height: 400px; object-fit: cover;">
+                        <span class="badge mb-2" style="background-color: #d8f3dc; color: #3b5e47;">ILLIT</span>
+                        <h3 class="dream-title-sm mb-1">Super Real Me</h3>
+                        <p class="text-muted small">Real Me Ver. • Estética mágica lo-fi con imán decorativo, stickers y 2 photocards.</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <span class="fw-bold" style="color: #7c6a96; font-size: 1.1rem;">$610 MXN</span>
+                        <button class="btn dream-btn btn-sm px-3" onclick="addToCart('ILLIT - Super Real Me', 610)">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. IU - A Flower Bookmark 3 -->
+            <div class="col-md-4">
+                <div class="dream-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <img src="img/album_iu.jpeg" alt="A Flower Bookmark 3" class="img-fluid rounded-4 mb-3 border-pastel" style="width: 100%; height: 400px; object-fit: cover;">
+                        <span class="badge mb-2" style="background-color: #fff1e6; color: #6e5a4f;">IU</span>
+                        <h3 class="dream-title-sm mb-1">A Flower Bookmark 3</h3>
+                        <p class="text-muted small">Edición Remake Acústico • Incluye separador de flores secas, líricas y postales.</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <span class="fw-bold" style="color: #7c6a96; font-size: 1.1rem;">$680 MXN</span>
+                        <button class="btn dream-btn btn-sm px-3" onclick="addToCart('IU - A Flower Bookmark 3', 680)">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen de Compra (Tabla Dinámica con Controles de Cantidad) -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="dream-card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <h3 class="dream-title-sm mb-0">Tu Bolsa de Sueños</h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline-secondary rounded-pill me-2" onclick="clearCart()">Vaciar bolsa</button>
+                            <a href="checkout.html" id="checkout-btn" class="btn dream-btn btn-sm px-4 disabled">Proceder al Pago →</a>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table dream-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Álbum</th>
+                                    <th class="text-center">Cantidad</th>
+                                    <th>Precio Unitario</th>
+                                    <th>Subtotal</th>
+                                    <th class="text-end">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-items">
+                                <tr>
+                                    <td colspan="5" class="text-muted text-center py-3">Tu bolsa está vacía. ¡Elige un álbum arriba!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de Interactividad del Carrito con Unidades y LocalStorage -->
+    <script>
+        let cart = JSON.parse(localStorage.getItem('dreamverse_cart')) || [];
+
+        // Normalizar datos previos en caso de que existieran elementos sin la propiedad quantity
+        cart = cart.reduce((acc, item) => {
+            const existing = acc.find(i => i.name === item.name);
+            const qty = item.quantity || 1;
+            if (existing) {
+                existing.quantity += qty;
+            } else {
+                acc.push({ name: item.name, price: item.price, quantity: qty });
+            }
+            return acc;
+        }, []);
+
+        window.onload = updateCartUI;
+
+        function addToCart(albumName, price) {
+            const existingItem = cart.find(item => item.name === albumName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: albumName, price: price, quantity: 1 });
+            }
+            saveAndRender();
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            saveAndRender();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            saveAndRender();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveAndRender();
+        }
+
+        function saveAndRender() {
+            localStorage.setItem('dreamverse_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+            const itemsEl = document.getElementById('cart-items');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            countEl.textContent = totalItems;
+            totalEl.textContent = totalPrice;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<tr><td colspan="5" class="text-muted text-center py-3">Tu bolsa está vacía. ¡Elige un álbum arriba!</td></tr>';
+                checkoutBtn.classList.add('disabled');
+                return;
+            }
+
+            checkoutBtn.classList.remove('disabled');
+            itemsEl.innerHTML = cart.map((item, index) => `
+                <tr>
+                    <td><strong>${item.name}</strong></td>
+                    <td class="text-center">
+                        <div class="d-inline-flex align-items-center gap-2">
+                            <button class="btn btn-sm rounded-circle border" style="width: 28px; height: 28px; padding: 0; line-height: 1; background-color: #fff;" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span class="fw-bold px-1">${item.quantity}</span>
+                            <button class="btn btn-sm rounded-circle border" style="width: 28px; height: 28px; padding: 0; line-height: 1; background-color: #fff;" onclick="updateQuantity(${index}, 1)">+</button>
+                        </div>
+                    </td>
+                    <td class="text-muted">$${item.price} MXN</td>
+                    <td class="fw-bold" style="color: #7c6a96;">$${item.price * item.quantity} MXN</td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="removeItem(${index})">Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

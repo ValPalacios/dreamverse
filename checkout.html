@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamVerse - Finalizar Compra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dream-bg">
+	<nav class="navbar navbar-expand dream-nav mb-4">
+    	<div class="container flex-wrap">
+        	<a class="navbar-brand dream-title" href="index.html">DreamVerse</a>
+        	<ul class="navbar-nav me-auto flex-wrap gap-2">
+            	<li class="nav-item"><a class="nav-link" href="index.html">Feed</a></li>
+            	<li class="nav-item"><a class="nav-link" href="artist.html">Artistas</a></li>
+            	<li class="nav-item"><a class="nav-link" href="media.html">Galería</a></li>
+            	<li class="nav-item"><a class="nav-link" href="shop.html">Tienda</a></li>
+        	</ul>
+    	</div>
+	</nav>
+
+
+    <div class="container mb-5">
+        <h1 class="text-center dream-title mb-2">Formulario de Compra</h1>
+        <p class="text-center text-muted mb-5">Completa tus datos para enviar tus álbumes hasta tu puerta</p>
+
+        <div class="row g-4" id="checkout-container">
+            <!-- Columna Izquierda: Formulario de Envío y Pago -->
+            <div class="col-md-7">
+                <div class="dream-card p-4">
+                    <form id="payment-form" onsubmit="processPayment(event)">
+                        <!-- Sección 1: Datos de Envío -->
+                        <h3 class="dream-title-sm mb-3">1. Datos de Envío</h3>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="nombre" class="form-label small text-muted">Nombre completo</label>
+                                <input type="text" class="form-control rounded-pill" id="nombre" placeholder="Ej. Minji Kim" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="correo" class="form-label small text-muted">Correo electrónico</label>
+                                <input type="email" class="form-control rounded-pill" id="correo" placeholder="fan@dreamverse.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="direccion" class="form-label small text-muted">Dirección completa (Calle, número, colonia)</label>
+                                <input type="text" class="form-control rounded-pill" id="direccion" placeholder="Av. Primavera #123, Col. Estrellas" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="ciudad" class="form-label small text-muted">Ciudad / Estado</label>
+                                <input type="text" class="form-control rounded-pill" id="ciudad" placeholder="Ciudad de México" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cp" class="form-label small text-muted">Código Postal</label>
+                                <input type="text" class="form-control rounded-pill" id="cp" pattern="[0-9]{5}" maxlength="5" placeholder="01000" required>
+                            </div>
+                        </div>
+
+                        <!-- Sección 2: Método de Pago -->
+                        <h3 class="dream-title-sm mb-3 pt-2 border-top">2. Método de Pago</h3>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted d-block">Selecciona tu método</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="metodoPago" id="tarjeta" value="Tarjeta" checked onchange="toggleCardFields(true)">
+                                <label class="form-check-label" for="tarjeta">Tarjeta de Crédito / Débito</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="metodoPago" id="oxxo" value="Transferencia" onchange="toggleCardFields(false)">
+                                <label class="form-check-label" for="oxxo">Transferencia / Depósito</label>
+                            </div>
+                        </div>
+
+                        <!-- Campos de Tarjeta -->
+                        <div id="card-details" class="row g-3 mb-4">
+                            <div class="col-12">
+                                <label for="titular" class="form-label small text-muted">Nombre en la tarjeta</label>
+                                <input type="text" class="form-control rounded-pill" id="titular" placeholder="COMO APARECE EN LA TARJETA" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="numTarjeta" class="form-label small text-muted">Número de tarjeta (16 dígitos)</label>
+                                <input type="text" class="form-control rounded-pill" id="numTarjeta" maxlength="16" pattern="[0-9]{16}" placeholder="4532000011112222" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="expiracion" class="form-label small text-muted">Vencimiento</label>
+                                <input type="text" class="form-control rounded-pill" id="expiracion" placeholder="MM/AA" maxlength="5" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="cvv" class="form-label small text-muted">CVV</label>
+                                <input type="password" class="form-control rounded-pill" id="cvv" maxlength="3" pattern="[0-9]{3}" placeholder="123" required>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <a href="shop.html" class="btn btn-outline-secondary rounded-pill px-4">← Volver a la tienda</a>
+                            <button type="submit" class="btn dream-btn px-5 py-2 fw-bold" id="pay-btn">Confirmar y Pagar </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Resumen del Pedido -->
+            <div class="col-md-5">
+                <div class="dream-card p-4">
+                    <h3 class="dream-title-sm mb-3">Resumen de tu Bolsa</h3>
+                    <table class="table dream-table">
+                        <thead>
+                            <tr>
+                                <th>Álbum</th>
+                                <th class="text-end">Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody id="checkout-items">
+                            <!-- Se llena dinámicamente con JS -->
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td class="text-muted">Envío Estándar</td>
+                                <td class="text-end text-muted">$99 MXN</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total a Pagar</strong></td>
+                                <td class="text-end fw-bold" style="color: #7c6a96; font-size: 1.2rem;">$<span id="checkout-total">0</span> MXN</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje de Compra Exitosa (Oculto inicialmente) -->
+        <div id="success-message" class="dream-card p-5 text-center d-none mx-auto" style="max-width: 600px;">
+            <div style="font-size: 4rem;">🌸</div>
+            <h2 class="dream-title mb-3">¡Pedido Confirmado!</h2>
+            <p class="text-muted mb-4">Gracias por tu compra, <strong id="buyer-name"></strong>. Hemos enviado el recibo y tu código de rastreo a <strong id="buyer-email"></strong>.</p>
+            <div class="p-3 rounded-4 mb-4" style="background-color: rgba(248, 200, 220, 0.25);">
+                <small class="text-muted d-block">Número de Orden</small>
+                <strong style="color: #7c6a96; font-size: 1.1rem;" id="order-number">#DV-2026-884</strong>
+            </div>
+            <a href="index.html" class="btn dream-btn px-4">Volver al Feed Principal</a>
+        </div>
+    </div>
+
+    <!-- Script de Lectura de Carrito y Procesamiento -->
+    <script>
+        let cart = JSON.parse(localStorage.getItem('dreamverse_cart')) || [];
+        const shippingCost = 99;
+
+        window.onload = function() {
+            const itemsEl = document.getElementById('checkout-items');
+            const totalEl = document.getElementById('checkout-total');
+            const payBtn = document.getElementById('pay-btn');
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = '<tr><td colspan="2" class="text-center text-muted py-4">No tienes álbumes seleccionados.</td></tr>';
+                totalEl.textContent = '0';
+                payBtn.disabled = true;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map(item => `
+                <tr>
+                    <td>${item.name}</td>
+                    <td class="text-end">$${item.price} MXN</td>
+                </tr>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            totalEl.textContent = subtotal + shippingCost;
+        };
+
+        function toggleCardFields(show) {
+            const cardDetails = document.getElementById('card-details');
+            const inputs = cardDetails.querySelectorAll('input');
+            if (show) {
+                cardDetails.classList.remove('d-none');
+                inputs.forEach(input => input.required = true);
+            } else {
+                cardDetails.classList.add('d-none');
+                inputs.forEach(input => input.required = false);
+            }
+        }
+
+        function processPayment(event) {
+            event.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+
+            // Mostrar datos en el recibo
+            document.getElementById('buyer-name').textContent = nombre;
+            document.getElementById('buyer-email').textContent = correo;
+            document.getElementById('order-number').textContent = '#DV-' + Math.floor(100000 + Math.random() * 900000);
+
+            // Vaciar el carrito guardado
+            localStorage.removeItem('dreamverse_cart');
+
+            // Ocultar formulario y mostrar confirmación
+            document.getElementById('checkout-container').classList.add('d-none');
+            document.getElementById('success-message').classList.remove('d-none');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+/* --- VARIABLES DELICADAS (DREAMCORE ETHEREAL) --- */
+$pastel-pink:   #fde2e4; /* Rosa casi blanco */
+$pastel-blue:   #e2ece9; /* Azul cielo helado */
+$pastel-purple: #e3d5ef; /* Lavanda translúcido */
+$pastel-mint:   #eaf2e3; /* Menta pálido */
+$text-color:    #7b758a; /* Gris lavanda suave para la lectura */
+$title-color:   #b0a1ca; /* Morado claro para títulos */
+
+$font-main: 'Nunito', sans-serif;
+$font-title: 'Pacifico', cursive;
+
+/* --- MIXINS --- */
+@mixin soft-glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(227, 213, 239, 0.35);
+}
+
+/* --- ESTILOS GLOBALES --- */
+body.dream-bg {
+  /* Fondo degradado súper delicado mezclando los 3 tonos base */
+  background: linear-gradient(135deg, rgba(253,226,228,0.4) 0%, rgba(227,213,239,0.4) 50%, rgba(226,236,233,0.4) 100%);
+  background-attachment: fixed;
+  color: $text-color;
+  font-family: $font-main;
+  font-weight: 400;
+}
+
+/* Títulos principales */
+.dream-title {
+  font-family: $font-title;
+  color: $title-color;
+  text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.9);
+}
+
+.dream-title-sm {
+  font-family: $font-title;
+  color: darken($title-color, 10%);
+  font-size: 1.6rem;
+}
+
+/* --- NAVBAR ANIDADO (SASS) --- */
+.dream-nav {
+  @include soft-glass;
+  border-bottom: 1px solid rgba(253, 226, 228, 0.8);
+  
+  .navbar-nav > li {
+    margin: 0 5px;
+    
+    a {
+      color: $text-color;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 8px 16px !important;
+      transition: all 0.4s ease;
+      
+      &:hover, &.active {
+        background-color: rgba(253, 226, 228, 0.7); /* Hover rosa suave */
+        color: darken($title-color, 15%);
+        box-shadow: 0 2px 10px rgba(253, 226, 228, 0.5);
+      }
+    }
+  }
+}
+
+/* --- TARJETAS --- */
+.dream-card {
+  @include soft-glass;
+  border-radius: 25px;
+  
+  &:hover {
+    transform: translateY(-3px);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 12px 40px rgba(227, 213, 239, 0.5);
+  }
+}
+
+/* --- LISTAS --- */
+.dream-list {
+  list-style: none;
+  padding: 0;
+  
+  li + li { margin-top: 12px; }
+  
+  li {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 12px 15px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 600;
+    color: darken($text-color, 5%);
+    border: 1px solid rgba(226, 236, 233, 0.5);
+    
+    &::before {
+      content: "🫧"; /* Icono de burbuja para más delicadeza */
+      font-size: 1.2rem;
+    }
+  }
+}
+
+/* --- FORMULARIOS Y BOTONES --- */
+.dream-input {
+  border-radius: 20px;
+  border: 1px solid $pastel-blue;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: $text-color;
+  
+  &:focus {
+    box-shadow: 0 0 15px rgba(226, 236, 233, 0.8);
+    border-color: $pastel-purple;
+    background-color: #fff;
+    outline: none;
+  }
+  
+  &::placeholder {
+    color: lighten($text-color, 15%);
+  }
+}
+
+button[data-action="like"] {
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: lighten($text-color, 10%);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background-color: rgba(253, 226, 228, 0.4);
+    border-radius: 12px;
+    transform: scale(1.05);
+  }
+}
+
+.dream-btn {
+  background-color: $pastel-purple;
+  color: darken($title-color, 20%);
+  border-radius: 25px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: 1px solid white;
+  
+  &:hover {
+    background-color: $pastel-blue;
+    color: darken($title-color, 20%);
+    box-shadow: 0 4px 15px rgba(226, 236, 233, 0.6);
+  }
+}
+
+/* --- TABLAS --- */
+.dream-table {
+  background-color: transparent;
+  border-radius: 20px;
+  overflow: hidden;
+  
+  thead {
+    background-color: rgba(227, 213, 239, 0.6);
+    
+    th {
+      font-family: $font-title;
+      color: darken($title-color, 10%);
+      font-size: 1.2rem;
+      font-weight: normal;
+      border: none;
+      padding: 15px;
+    }
+  }
+  
+  tbody {
+    tr {
+      background-color: rgba(255, 255, 255, 0.4);
+      transition: background-color 0.3s;
+      
+      &:hover {
+        background-color: rgba(253, 226, 228, 0.6);
+      }
+    }
+    
+    td {
+      padding: 15px;
+      vertical-align: middle;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      color: $text-color;
+    }
+  }
+}
+
+/* --- EXTRAS --- */
+.border-pastel {
+  border: 4px solid $pastel-pink;
+  box-shadow: 0 0 10px rgba(253, 226, 228, 0.8);
+}
+
+.dream-ol {
+  padding-left: 20px;
+  color: $text-color;
+  
+  li {
+    margin-bottom: 10px;
+    
+    &:first-child {
+      color: darken($title-color, 5%);
+      font-size: 1.05rem;
+    }
+  }
+}
